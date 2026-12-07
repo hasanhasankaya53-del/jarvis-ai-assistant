@@ -1,0 +1,37 @@
+name: server
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    paths:
+      - 'server/**'
+      - 'scripts/**'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gizli değer taraması
+        run: bash scripts/secret-scan.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Bağımlılıkları kur
+        working-directory: server
+        run: npm ci
+      - name: Tip denetimi
+        working-directory: server
+        run: npx tsc --noEmit -p .
+      - name: Testler (ağ gerektirmeyenler)
+        working-directory: server
+        run: |
+          npm run test:guvenlik
+          npm run test:beyin
+          npm run test:sohbet
+          npm run test:kitaplik
+          npm run test:haber
+          npm run test:bekci
+          npm run test:toplanti
+          npm run test:ultron
