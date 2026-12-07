@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+server/data/
+*.log
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.jks
+*.keystore
+*.apk
+*.aab
+.idea/
