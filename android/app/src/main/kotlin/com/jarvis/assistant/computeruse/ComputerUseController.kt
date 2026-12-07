@@ -27,6 +27,6 @@ object ComputerUseController {
 
     fun onServiceConnected() { gate.onServiceConnected(); refresh() }
     fun onServiceDisconnected() { gate.onServiceDisconnected(); refresh() }
-    /** Sistem servisi kesintiye uğrlattığında güvenli tarafta kal. */
+    /** Sistem servisi kesintiye uğrattığında güvenli tarafta kal. */
     fun onInterrupted() { gate.emergencyStop(); refresh() }
 }
