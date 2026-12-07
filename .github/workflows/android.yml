@@ -1,0 +1,32 @@
+name: android
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    paths:
+      - 'android/**'
+      - 'scripts/**'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gizli değer taraması
+        run: bash scripts/secret-scan.sh
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+      - name: Birim testleri ve debug APK
+        run: gradle -p android testDebugUnitTest assembleDebug --no-daemon --stacktrace
+      - name: APK ve test raporları
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-android
+          path: |
+            android/app/build/outputs/apk/debug/*.apk
+            android/app/build/reports/tests/
